@@ -4,7 +4,20 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 223 7% 13%;
+    --discord-bg: #313338;
+    --discord-sidebar: #2b2d31;
+    --discord-darker: #1e1f22;
+    --discord-card: #2b2d31;
+    --discord-input: #383a40;
+    --discord-blurple: #5865f2;
+    --discord-blurple-hover: #4752c4;
+    --discord-green: #23a55a;
+    --discord-text: #dbdee1;
+    --discord-muted: #80848e;
+    --discord-border: #3f4147;
+    --discord-mention: rgba(88, 101, 242, 0.15);
+    --discord-message-hover: rgba(4, 4, 5, 0.07);
     --foreground: 222.2 84% 4.9%;
 
     --card: 0 0% 100%;
@@ -97,5 +110,86 @@
 
   body {
     @apply bg-background text-foreground;
+    background-color: var(--discord-bg);
+    color: var(--discord-text);
+    font-family: "Inter", sans-serif;
   }
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes messagePop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes typingDot {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-blurple {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(88, 101, 242, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(88, 101, 242, 0);
+  }
+}
+
+.animate-message-pop {
+  animation: messagePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.typing-dot {
+  animation: typingDot 1.2s infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.discord-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.discord-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.discord-scrollbar::-webkit-scrollbar-thumb {
+  background: #1a1b1e;
+  border-radius: 4px;
+}
+
+.blurple-pulse {
+  animation: pulse-blurple 2s infinite;
 }
